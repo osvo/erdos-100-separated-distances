@@ -1,0 +1,358 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=23mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Diameter, inverse distances and reflected copies},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Separated distances in the plane}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+
+
+\newcommand{\HH}{\mathcal H}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\step}[1]{\par\smallskip\noindent{\small\sffamily\bfseries\color{sea}#1}\enspace}
+\clubpenalty=10000 \widowpenalty=10000
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 4pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 4pt}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 100\quad / \quad PARTIAL RESULT}\\[10pt]
+{\LARGE\bfseries\color{ink}Diameter, inverse distances and reflected copies}\\[9pt]
+{\large Juan Camilo Osorio Oviedo}\\[3pt]
+{\small 28 December 2026\quad$\cdot$\quad \hyperref[credit]{Contributions and AI use}}
+\end{center}
+\begin{abstract}
+Suppose distinct distance values in a planar set of $n$ points are
+separated by at least one. We prove a linear lower bound for the diameter
+whenever the mean reciprocal distance, after rescaling to unit diameter,
+is uniformly bounded. For sublinear diameter, we show that almost
+every choice of anchors and rotation would admit an exact copy of
+opposite orientation inside a thin strip.
+The two bounds come from counting approximate matches under a random
+anchored rotation. Only the first uses the Guth--Katz incidence theorem.
+\end{abstract}
+
+\section{Results}
+
+For a finite $P\subset\mathbb R^2$ write
+$\Delta(P)=\{|x-y|:x,y\in P\}$, including zero. Problem~100
+\cite{problem,formal} asks whether there is an absolute $c>0$ such
+that all sufficiently large $n$-point sets $P$ with $1$-separated
+$\Delta(P)$ have diameter $D\ge cn$. We address that question in a
+class of sets and give two necessary conditions for a counterexample.
+We do not settle it in full.
+
+Put $n=|P|\ge2$ and define
+\[
+ I_1(P)=\sum_{\substack{x,y\in P\\x\ne y}}\frac{1}{|x-y|},
+ \qquad L(P)=\frac{D}{n^2} I_1(P).
+\]
+The sum is over ordered pairs. The factor $n^2$ in $L$ amounts to
+assigning zero to the diagonal.
+
+\begin{theorem}\label{thm:energy}
+If $\Delta(P)$ is $1$-separated, then
+\[
+ \frac nD\ll L(P)\log(2+L(P)).
+\]
+In particular $D\gg_{s,C_0} n$ if for some $s>1$ and $C_0>0$
+\begin{equation}\label{eq:balls}
+ |P\cap B(z,r)|\le1+C_0 n (r/D)^s
+ \qquad(z\in P,\ 0<r\le D).
+\end{equation}
+\end{theorem}
+
+The ball hypothesis covers sets with minimum separation at least
+$\eta D/\sqrt n$ for fixed $\eta>0$, by packing disjoint disks of
+half that separation. It also allows nonuniform sets. The distance condition alone does not imply $L(P)=O(1)$. For $n$ equally spaced collinear points $L(P)$ is
+of order $\log n$, although their diameter obeys the desired bound.
+
+\step{A second constraint.}
+Let $A,B\subset\mathbb R^2$ be nonempty and finite with diameters at
+most $D\ge1$. Assume $\Delta(A)\cup\Delta(B)$ is $1$-separated.
+Pick $a\in A$, $b\in B$ and $R\in\mathrm{SO}(2)$ independently
+and uniformly, with normalized angular measure for $R$. A pair
+$(x,y)\in A\times B$ is a \emph{match} if
+\begin{equation}\label{eq:test}
+ |y-b-R(x-a)|\le 1/8 .
+\end{equation}
+This includes $(a,b)$. An isometry realizes a pair if it takes its
+first point to its second. We say that the isometry is direct or
+reversing according to the sign of its determinant.
+
+\begin{theorem}\label{thm:reverse}
+For every integer $m\ge3$, the probability that no reversing
+isometry realizes $m$ distinct matches including $(a,b)$ is
+\[
+ \ll\left(\frac{mD^2}{|A|\,|B|}\right)^{1/3}.
+\]
+The same estimate holds if the prescribed random map reverses
+orientation and the sought isometry is direct.
+\end{theorem}
+
+If $h$ is the reversing isometry in \cref{thm:reverse}, the linear
+map $R^{-1}\lin(h)$ is reflection in a line through the origin.
+Here $\lin(h)$ denotes the linear part. Condition~\eqref{eq:test}
+means that $x$ lies within $1/16$ of the corresponding line through
+$a$. Thus if $A=B=P$ and $n/D\to\infty$, for every
+$m=o((n/D)^2)$ with $m\ge3$, almost every random choice admits an
+exact copy of a subset of size $m$ in a strip this thin. The isometry
+and the strip may depend on all three choices. For instance, if a
+fraction $\delta>0$ of ordered anchor pairs admit no such reversing
+copy through the anchors in \emph{any} such strip, then
+\[
+ D\gg \delta^{3/2}n/\sqrt m .
+\]
+Neither result rules out simultaneous concentration in small balls
+and the presence of the required thin copies.
+
+\step{Context.}
+A lower bound on the number of distinct distances is a lower bound on
+$D$ up to the contribution of zero. Guth and Katz~\cite{GK} give
+$\gg n/\log n$ in the plane. Price's recent manuscript~\cite{Price}
+announces $\gg n/\sqrt{\log n}$ and studies the two orientations
+and projections of motion domains in Sections~9--10. We use only the
+classical motion estimate of~\cite{GK}. The truncation below makes
+the logarithm depend on a local count of matches. The second theorem
+uses elementary packing instead of a bound on the number of motions.
+
+\section{A truncated count of matches}
+
+Take $A=B=P$. Let $M$ be the number of matches other than $(a,b)$.
+Separation gives $|x-a|=|y-b|$ for every match. In particular all
+pairs counted by $M$ have $x\ne a$ and $y\ne b$.
+
+\begin{lemma}\label{lem:cap}
+For every integer $K\ge1$ one has
+\[
+ \EE\min(K,M)\ll \frac{\log(2K)}{n} I_1(P).
+\]
+\end{lemma}
+\begin{proof}
+We sum over anchors and integrate over the rotation, dividing by $n^2$
+at the end. We may overcount by covering the matches by any collection
+of groups and truncating each group's contribution separately, since
+$u\mapsto\min(K,u)$ is increasing and subadditive on $[0,\infty)$.
+
+\step{Local counting.}
+Fix a dyadic $r\ge1$ and consider matches with
+$r\le |x-a|=|y-b|<2r$. First require $a,x\in X$ and $b,y\in Y$,
+where $X,Y\subseteq P$ have sizes $u,v\ge2$. Suppose $u\le v$.
+Split $Y$ into $\lceil v/u\rceil$ blocks of size at most $u$.
+Use the unions $Y'$ of two blocks, possibly the same block, so that
+every ordered pair $b,y$ is included. Fix such a union.
+
+Each matched quadruple determines a unique direct isometry $g$
+with $g(a)=b$, $g(x)=y$. Put $j=|\{p\in X:g(p)\in Y'\}|$.
+There are at most $j$ possible anchor pairs for this $g$.
+For each possible anchor, the rotation must satisfy
+\[
+ \norm{R-\lin(g)}\le 1/(8r).
+\]
+Indeed the difference of two planar rotations scales every vector
+by the same factor, namely its operator norm, equal to twice the
+absolute sine of half their angle difference. This arc has measure
+$O(1/r)$. On the arc at most $\min(K,j)$ matches need be counted.
+
+By \cite[Proposition~2.5]{GK} applied to $X\cup Y'$ of size at most
+$3u$, the number of $g$ with $J\le j<2J$ is $O(u^3/J^2)$ for
+$J\ge2$. Thus the integrated sum for this union is bounded by an absolute constant times
+\[
+ \frac{u^3}{r}\sum_{J=2,4,8,\ldots}\min(1,K/J)
+ \ll\frac{u^3\log(2K)}r .
+\]
+There are $O((v/u)^2)$ unions. When $u>v$ split $X$ into blocks of size at most $v$ and cover all pairs $a,x$ by two-block unions. This costs $O((u/v)^2)$ times the bound with $v$ replacing $u$ and proves
+the local bound $O(uv\max(u,v)\log(2K)/r)$ in either order.
+
+\step{Adding the scales.}
+Tile the plane by half-open squares of side $2r$ and let $Q$ run over
+their concentric triples, also half-open. Every pair at distance
+less than $2r$ belongs to one such $Q$, and each point lies in at most
+nine of them. Set $u_Q=|P\cap Q|$. Apply the local estimate to
+each ordered pair of triples with both populations at least two.
+Using
+$uv\max(u,v)\le 2(u(u-1)v+uv(v-1))$
+and $\sum_Q u_Q\le9n$, we obtain a bound of order
+\[
+ \frac{n\log(2K)}r\sum_Q u_Q(u_Q-1).
+\]
+An ordered pair at distance $d>0$ occurs at most nine times per
+scale and only for $6\sqrt2\,r\ge d$. The sum of $1/r$ over these
+dyadic scales is $O(1/d)$. This proves the lemma after normalization.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:energy}]
+For fixed $R$, sort the translations $b-Ra$ into half-open planar
+squares of side $1/32$. There are $O(D^2)$ occupied squares since
+the translation set has diameter at most $2D$. All pairs in the
+square of an anchor are matches for it. At most $O(KD^2)$ anchors
+belong to squares of population at most $K$.
+
+Let $t=n/D$. For $t$ above an absolute constant, choose
+$K=\lfloor c_0t^2\rfloor$ with $c_0>0$ a sufficiently small
+absolute constant. At least half of all anchors have $M\ge K$, so
+Lemma~\ref{lem:cap} gives
+\[
+ t^2\ll\log(2t)\, I_1(P)/n=t\log(2t)\,L(P).
+\]
+This implies $t\ll L(P)\log(2+L(P))$. Indeed first use
+$\log(2t)\ll\sqrt t$ to get $t\ll L(P)^2$, then substitute this in
+the logarithm. The bounded range of $t$ follows from
+$L(P)\ge(n-1)/n$. Finally, writing $1/d=1/D+\int_d^D r^{-2}\,dr$
+and using~\eqref{eq:balls} gives $L(P)\le 1+C_0/(s-1)$.
+\end{proof}
+
+\section{A packing argument for the opposite orientation}
+
+For $x$ in a finite planar set $S$, let $d_j(x,S)$ be the least radius
+of a closed ball about $x$ containing at least $j$ points of $S$,
+counting $x$ itself.
+
+\begin{lemma}\label{lem:pack}
+If $2\le m\le k\le |S|$, then
+\[
+ \sum_{x\in S}\frac{1}{d_k(x,S)}
+ \ll \sqrt{\frac mk}\sum_{x\in S}\frac{1}{d_m(x,S)} .
+\]
+\end{lemma}
+\begin{proof}
+For $r>0$ partition the plane into half-open squares $Q$ of side $r$.
+If $Q$ contains a point with $d_k\le r$, its concentric triple
+$3Q$ contains $M_Q\ge k$ points. Subdivide $3Q$ into $t^2$ equal
+squares with $t=\max(1,\lfloor\sqrt{k/m}/2\rfloor)$.
+If $t>1$, the subcells with fewer than $m$ points contain at most
+$t^2m\le k/4$ points altogether. If $t=1$ the single cell contains
+at least $m$. In either case at least $M_Q/2$ points satisfy
+$d_m\le3\sqrt2\,r/t\le18r\sqrt{m/k}$. There are at most $M_Q$
+points to count in $Q$. Summing and using the ninefold overlap,
+\[
+ \#\{d_k\le r\}\le18\,\#\{d_m\le18r\sqrt{m/k}\}.
+\]
+Integrate over $r>0$ against $dr/r^2$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:reverse}]
+Write $N=|A|\,|B|$. Call an anchor pair \emph{bad} for $R$ if
+there is no reversing isometry realizing $m$ matches including it.
+For a fixed anchor, any two matches determine two internal distances
+differing by at most $1/4$ by the triangle inequality. The distances
+therefore agree. Since zero is included, this also means that matches
+form a partial bijection. Such a correspondence extends to a Euclidean
+isometry by equality of Gram matrices after translating the anchor
+points to the origins. Three noncollinear source points force uniqueness.
+For a collinear source set both orientations are possible, by composing
+with a reflection fixing the source line.
+
+\step{Disjoint angular intervals.}
+For every direct isometry $g$ with $S_g=A\cap g^{-1}B$ of size
+at least $m$, put $r_g(a)=d_m(a,S_g)$ for $a\in S_g$. There are only
+finitely many such $g$ since two distinct matches determine a direct
+isometry. Let $H_g$ consist of the $a\in S_g$ for which the points of
+$S_g$ in the closed ball of radius $r_g(a)$ about $a$ are noncollinear.
+All ties are included.
+
+For fixed $a,b$ consider the arcs
+\[
+ \{R': \norm{R'-\lin(g)}\,r_g(a)\le1/8\},
+ \qquad g(a)=b,\quad a\in H_g .
+\]
+They are disjoint. At a common rotation the two nearest balls would
+provide matches for the same anchors. Their union would extend to one
+isometry, equal to each of the two direct isometries by noncollinearity.
+Since $r_g(a)\ge1$, each arc has normalized length comparable to
+$1/r_g(a)$. Summing over anchors yields
+\begin{equation}\label{eq:arcs}
+ \sum_g\sum_{a\in H_g}1/r_g(a)\ll N.
+\end{equation}
+
+\step{Counting bad pairs.}
+Fix an integer $k\ge m$. Again use squares of side $1/32$ for $b-Ra$.
+Squares with fewer than $k$ bad pairs contribute $O(kD^2)$ bad pairs
+altogether. In each remaining square all its pairs are matches relative
+to each of its bad anchors. The correspondence has a unique direct
+extension $g$, since a reversing extension would contradict badness.
+
+For every such bad anchor $(a,b)$ we have $a\in H_g$. In fact for
+$x\in S_g$ the error of its match with $g(x)$ is exactly
+$\norm{\lin(g)-R}|x-a|$. At least $k$ points have error at most
+$1/8$, so all points up to distance $r_g(a)$ do too. If these were
+collinear they would admit a reversing extension, a contradiction.
+Since all $k$ or more bad anchors in the square give points in $H_g$,
+each satisfies
+\[
+ \norm{\lin(g)-R}\, d_k(a,H_g)\le1/8 .
+\]
+Integrating first in $R$, the expected number of bad pairs in these
+squares is at most a constant times
+\[
+ \sum_{g:\,|H_g|\ge k}\sum_{a\in H_g}\frac1{d_k(a,H_g)}
+ \ll \sqrt{\frac mk}
+ \sum_{g:\,|H_g|\ge k}\sum_{a\in H_g}\frac1{d_m(a,H_g)}
+ \ll \sqrt{\frac mk}\,N
+\]
+by Lemma~\ref{lem:pack}, $d_m(a,H_g)\ge r_g(a)$ and~\eqref{eq:arcs}.
+The probability is $O(kD^2/N+\sqrt{m/k})$. For $N\ge mD^2$ take
+$k=\lceil m^{1/3}(N/D^2)^{2/3}\rceil$. The other range is trivial.
+Reflecting the target interchanges the two orientations.
+\end{proof}
+
+\step{Checks and limitations.}
+The accompanying Python script checks finite examples using exact
+arithmetic for the matching tests, the isometries and the rank
+conditions. The examples have no role in either proof. In particular,
+a thin strip need not contain only collinear points. The bound on the
+mean reciprocal distance and the obstruction from reversing copies are
+separate conclusions.
+
+
+
+\medskip
+\noindent\phantomsection\label{credit}\textbf{Contributions and AI use.}
+Juan Camilo Osorio Oviedo commissioned the investigation and
+authorized the submission. OpenAI Codex developed the argument,
+text and code. Separate AI agents conducted adversarial reviews.
+Human peer review and verification in a proof assistant remain
+outstanding.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{2pt}
+\bibitem{problem} T. F. Bloom,
+\href{https://www.erdosproblems.com/100}{Erd\H os problem 100}.
+See the \href{https://erdosproblemaday.com/problem/100}{problem page}.
+\bibitem{formal} Google DeepMind, Formal Conjectures,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/100.lean}{\texttt{ErdosProblems/100.lean}},
+definition \texttt{DistancesSeparated} and statement \texttt{erdos\_100}.
+\bibitem{GK} L. Guth and N. H. Katz,
+\href{https://arxiv.org/abs/1011.4105}{On the Erd\H os distinct distances
+problem in the plane}, \emph{Ann. of Math.} 181 (2015), 155--190.
+We cite the numbering of the arXiv version.
+\bibitem{Price} L. Price,
+\href{https://hexagonmath.org/2612.03581v1}{A proof of the planar
+Erd\H os distinct distances conjecture}, preprint, December 2026.
+\end{thebibliography}
+\end{document}
